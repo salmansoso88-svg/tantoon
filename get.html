@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تحميل طنطون</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="img/icon-192.png"><link rel="stylesheet" href="css/site.css"></head>
+<body style="min-height:100vh;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px"><img src="img/logo.webp" alt="طنطون" width="220"><p style="margin-top:16px"><a href="index.html#download">روابط تحميل تطبيق طنطون</a></p>
+<script type="module">
+// رابط واحد للكل: كل جهاز يروح لمتجره. إذا رابط المتجر لسه فاضي، يفتح قسم التحميل في الموقع.
+import { LINKS } from './js/config.js';
+const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua), u = ios ? LINKS.appStore : android ? LINKS.googlePlay : '';
+location.replace(/^https:\/\//.test(u) ? u : 'index.html#download');
+</script></body></html>
