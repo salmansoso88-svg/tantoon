@@ -2,7 +2,7 @@
 //   const bee = await createBee(host); bee.play('wave'); bee.look(x, y); bee.reach(x, y); bee.talk(.6) ...
 // The bee fills the host box the way www/img/bee/wave.webp would (object-fit: contain, feet on the bottom edge); the canvas itself is
 // larger than the box so that raised arms, wings and jumps are never cut off. It ignores the pointer.
-import * as T from '../vendor/three.bee.js';
+import * as T from '../vendor/three.bee.js'; import { model } from './pack.js';
 
 const { Vector3: V3, Quaternion: Q4, Matrix4: M4 } = T;
 const VIEW_W = 1.875, VIEW_H = 2.43, PAD_X = .46, PAD_TOP = .52, PAD_BOTTOM = .13;               // reference picture and safety margins, in bee units (the bee is 2.4 tall)
@@ -162,7 +162,7 @@ function noiseTextures() {
 }
 
 let glbPromise = null;
-function loadModel() { return glbPromise ??= new T.GLTFLoader().loadAsync(new URL('../bee3d/bee.glb', import.meta.url).href).catch(e => { glbPromise = null; throw e; }); }
+function loadModel() { return glbPromise ??= model().then(b => new T.GLTFLoader().parseAsync(b, '')).catch(e => { glbPromise = null; throw e; }); }
 
 export async function createBee(host, { quality = 'auto' } = {}) {
   const canvas = document.createElement('canvas'); let renderer;
