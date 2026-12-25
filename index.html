@@ -12,6 +12,8 @@
 <link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-192.png">
 <link rel="preload" href="fonts/baloo-bhaijaan-2-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<link rel="modulepreload" href="js/fly.js"><link rel="modulepreload" href="js/config.js"><link rel="modulepreload" href="js/bee3d.js"><link rel="modulepreload" href="vendor/three.bee.js">
+<link rel="preload" href="bee3d/bee.glb" as="fetch" type="model/gltf-binary" crossorigin>
 </head>
 <body>
 <a class="skip" href="#app">تخطي إلى محتوى التطبيق</a>
@@ -37,20 +39,20 @@
 </section>
 
 <section class="learn" id="letters">
-  <div class="seam bloom" aria-hidden="true"><img src="img/lip.webp" alt=""></div>
+  <div class="seam bloom" aria-hidden="true"><img loading="lazy" src="img/lip.webp" alt="" width="2400" height="651"></div>
   <div class="text">
     <h2>الحروف والأرقام خطوة خطوة</h2>
     <p>نسمع الحرف، ونكتبه بالإصبع، ونلقاه في أول الكلمة. وبعده الأرقام من صفر إلى عشرة، ثم الجمع والطرح.</p>
   </div>
   <div class="pad duo">
-    <div class="glass"><img src="img/app-letters.webp" alt="شاشة حرف الألف في التطبيق مع صورة أسد" width="1180" height="820"></div>
-    <div class="hand" data-depth="-.05"><div class="glass phone"><img src="img/ph-numbers.webp" alt="شاشة رقم ثلاثة على الجوال" width="620" height="1342"></div></div>
+    <div class="glass"><img loading="lazy" src="img/app-letters.webp" alt="شاشة حرف الألف في التطبيق مع صورة أسد" width="1180" height="820"></div>
+    <div class="hand" data-depth="-.05"><div class="glass phone"><img loading="lazy" src="img/ph-numbers.webp" alt="شاشة رقم ثلاثة على الجوال" width="620" height="1342"></div></div>
   </div>
   <i class="perch" data-pose="point"></i>
 </section>
 
 <section class="play" id="stories">
-  <div class="seam pour" aria-hidden="true"><div class="well"><img class="drip" src="img/drip.webp" alt=""></div><img class="lip" src="img/lip.webp" alt=""></div>
+  <div class="seam pour" aria-hidden="true"><div class="well"><img loading="lazy" class="drip" src="img/drip.webp" alt="" width="2200" height="487"></div><img loading="lazy" class="lip" src="img/lip.webp" alt="" width="2400" height="651"></div>
   <div class="pad duo">
     <div class="glass"><img src="img/app-stories.webp" alt="شاشة الحكايات في التطبيق" width="1180" height="820" loading="lazy"></div>
     <div class="hand" data-depth="-.05"><div class="glass phone"><img src="img/ph-games.webp" alt="شاشة الألعاب على الجوال" width="620" height="1342" loading="lazy"></div></div>
@@ -59,36 +61,36 @@
     <h2>حكايات وألعاب تعلّم</h2>
     <p>ثمان حكايات يلعبها الطفل بنفسه، وإحدى عشرة لعبة: ذاكرة ومتاهة وتركيب صور، وكل وحدة تعلّم شي.</p>
   </div>
-  <img class="jar" src="img/jar.webp" alt="">
+  <img loading="lazy" class="jar" src="img/jar.webp" alt="" width="640" height="744">
   <i class="perch" data-pose="think"></i>
 </section>
 
 <section class="inside" id="app">
-  <div class="seam sky" aria-hidden="true"><div class="bank"><img src="img/cloud3.webp" alt=""><img src="img/cloud1.webp" alt=""><img src="img/cloud2.webp" alt=""><img src="img/cloud3.webp" alt=""><img src="img/cloud1.webp" alt=""></div><img class="pt" style="--x:30%;--dx:-46vw;--s:1.25;--y:-6%" src="img/cloud1.webp" alt=""><img class="pt" style="--x:68%;--dx:48vw;--s:1.3;--y:4%" src="img/cloud3.webp" alt=""><img class="pt" style="--x:10%;--dx:-26vw;--s:1.05;--y:10%" src="img/cloud3.webp" alt=""><img class="pt" style="--x:90%;--dx:28vw;--s:1.1;--y:-4%" src="img/cloud1.webp" alt=""></div>
+  <div class="seam sky" aria-hidden="true"><div class="bank"><img loading="lazy" src="img/cloud3.webp" alt="" width="900" height="332"><img loading="lazy" src="img/cloud1.webp" alt="" width="900" height="438"><img loading="lazy" src="img/cloud2.webp" alt="" width="853" height="431"><img loading="lazy" src="img/cloud3.webp" alt="" width="900" height="332"><img loading="lazy" src="img/cloud1.webp" alt="" width="900" height="438"></div><img loading="lazy" class="pt" style="--x:30%;--dx:-46vw;--s:1.25;--y:-6%" src="img/cloud1.webp" alt="" width="900" height="438"><img loading="lazy" class="pt" style="--x:68%;--dx:48vw;--s:1.3;--y:4%" src="img/cloud3.webp" alt="" width="900" height="332"><img loading="lazy" class="pt" style="--x:10%;--dx:-26vw;--s:1.05;--y:10%" src="img/cloud3.webp" alt="" width="900" height="332"><img loading="lazy" class="pt" style="--x:90%;--dx:28vw;--s:1.1;--y:-4%" src="img/cloud1.webp" alt="" width="900" height="438"></div>
   <h2>وش داخل التطبيق؟</h2>
   <div class="show">
     <div class="comb" id="comb" role="group" aria-label="أقسام التطبيق"></div>
-    <figure class="pad" id="pad"><i class="perch" data-pose="wave"></i><div class="glass" id="screen"><img src="img/app-home.webp" alt="شاشة طنطون الرئيسية" width="1180" height="820"></div><figcaption id="cap">كل خلية تفتح شاشتها من التطبيق.</figcaption></figure>
+    <figure class="pad" id="pad"><i class="perch" data-pose="wave"></i><div class="glass" id="screen"><img loading="lazy" src="img/app-home.webp" alt="شاشة طنطون الرئيسية" width="1180" height="820"></div><figcaption id="cap">كل خلية تفتح شاشتها من التطبيق.</figcaption></figure>
   </div>
 </section>
 
 <section class="channel" id="channel">
-  <div class="seam curtains" aria-hidden="true"><img class="cur" src="img/curtain.webp" alt=""><img class="cur r" src="img/curtain.webp" alt=""></div><img class="valance" src="img/valance.webp" alt="">
+  <div class="seam curtains" aria-hidden="true"><img loading="lazy" class="cur" src="img/curtain.webp" alt="" width="760" height="1322"><img loading="lazy" class="cur r" src="img/curtain.webp" alt="" width="760" height="1322"></div><img loading="lazy" class="valance" src="img/valance.webp" alt="" width="2200" height="338">
   <div class="text">
     <h2>قناة طنطون: قصص وتعليم</h2>
     <p>في يوتيوب حكايات قصيرة فيها معنى، وحلقات تعلّم الحروف والأعداد، وأناشيد بدون موسيقى.</p>
     <div class="shows" id="shows" role="group" aria-label="برامج القناة"></div>
     <a class="pill go" id="watch" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15L20 12z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>نشوفها في يوتيوب</span></a>
   </div>
-  <div class="tv" id="tv"><a class="screen" id="screen2" target="_blank" rel="noopener"></a><img class="box" src="img/tv.webp" alt="" width="1500" height="1560"></div>
+  <div class="tv" id="tv"><a class="screen" id="screen2" target="_blank" rel="noopener"></a><img loading="lazy" class="box" src="img/tv.webp" alt="" width="1500" height="1560"></div>
   <div class="boards" aria-hidden="true"></div>
   <i class="perch" data-pose="point"></i>
 </section>
 
 <section class="night" id="parents">
-  <div class="seam sky dusk" aria-hidden="true"><img class="pt" style="--x:4%;--dx:-20vw;--s:1.25;--y:0%" src="img/cloud3n.webp" alt=""><img class="pt" style="--x:34%;--dx:-52vw;--s:1.15;--y:10%" src="img/cloud1n.webp" alt=""><img class="pt" style="--x:64%;--dx:46vw;--s:1.3;--y:6%" src="img/cloud3n.webp" alt=""><img class="pt" style="--x:94%;--dx:22vw;--s:1.2;--y:-4%" src="img/cloud1n.webp" alt=""></div>
-  <div class="stars" aria-hidden="true"></div><img class="moon" data-depth="-.18" src="img/moon.webp" alt=""><img class="far" data-depth=".08" src="img/cloud2n.webp" alt="">
-  <div class="bed" data-hands><i class="perch" data-pose="sleep"></i><span class="zz" aria-hidden="true"><b>z</b><b>z</b><b>z</b></span><img src="img/cloud3n.webp" alt=""></div>
+  <div class="seam sky dusk" aria-hidden="true"><img loading="lazy" class="pt" style="--x:4%;--dx:-20vw;--s:1.25;--y:0%" src="img/cloud3n.webp" alt="" width="1100" height="405"><img loading="lazy" class="pt" style="--x:34%;--dx:-52vw;--s:1.15;--y:10%" src="img/cloud1n.webp" alt="" width="900" height="438"><img loading="lazy" class="pt" style="--x:64%;--dx:46vw;--s:1.3;--y:6%" src="img/cloud3n.webp" alt="" width="1100" height="405"><img loading="lazy" class="pt" style="--x:94%;--dx:22vw;--s:1.2;--y:-4%" src="img/cloud1n.webp" alt="" width="900" height="438"></div>
+  <div class="stars" aria-hidden="true"></div><img loading="lazy" class="moon" data-depth="-.18" src="img/moon.webp" alt="" width="560" height="560"><img loading="lazy" class="far" data-depth=".08" src="img/cloud2n.webp" alt="" width="800" height="404">
+  <div class="bed" data-hands><i class="perch" data-pose="sleep"></i><span class="zz" aria-hidden="true"><b>z</b><b>z</b><b>z</b></span><img loading="lazy" src="img/cloud3n.webp" alt="" width="1100" height="405"></div>
   <div class="text">
     <h2>إذا خلص وقت اللعب، طنطون ينام</h2>
     <p>مدة اللعب اليومية يحددها الوالدين: ١٥ أو ٣٠ أو ٤٥ أو ٦٠ دقيقة. إذا خلصت، يصير ليل في التطبيق وتنام النحلة، ونرجع بكرة.</p>
@@ -97,17 +99,17 @@
 </section>
 
 <section class="follow" id="follow" data-air>
-  <div class="seam sunup" aria-hidden="true"><img src="img/sun.webp" alt=""></div>
+  <div class="seam sunup" aria-hidden="true"><img loading="lazy" src="img/sun.webp" alt="" width="620" height="605"></div>
   <h2>تابعوا طنطون</h2>
   <div class="clouds" id="clouds"></div>
   <i class="perch" data-pose="wave"></i>
 </section>
 
 <section class="dawn" id="download">
-  <div class="cl c1" data-depth=".08"><img src="img/cloud1.webp" alt=""></div><div class="cl c2" data-depth=".16"><img src="img/cloud2.webp" alt=""></div>
+  <div class="cl c1" data-depth=".08"><img loading="lazy" src="img/cloud1.webp" alt="" width="900" height="438"></div><div class="cl c2" data-depth=".16"><img loading="lazy" src="img/cloud2.webp" alt="" width="853" height="431"></div>
   <picture class="meadow" data-depth="-.03"><source media="(max-width:760px)" srcset="img/meadow-m.webp"><img src="img/meadow.webp" alt="" loading="lazy"></picture>
   <div class="words">
-    <img class="logo" src="img/logo.webp" alt="طنطون" width="420" height="352">
+    <img loading="lazy" class="logo" src="img/logo.webp" alt="طنطون" width="420" height="352">
     <h2>صباح جديد، ويلا نلعب!</h2>
     <p id="ready">طنطون يجهّز نفسه، وقريب ينزل في متاجر الآيفون والآيباد والأندرويد.</p>
     <div class="stores" data-stores></div>

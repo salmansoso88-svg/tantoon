@@ -35,6 +35,7 @@ const calm = Bee.calm, safe = u => /^https:\/\//.test(u || '') ? u : '';
   const comb = $('#comb'), glass = $('#screen'), cap = $('#cap'); let now = 'home', token = 0;
   const open = async (b, [, , id, text]) => { if (now === id) return; now = id; const me = ++token; $$('.cell', comb).forEach(c => c.setAttribute('aria-pressed', String(c === b))); cap.textContent = text; const i = new Image(1180, 820); i.src = `img/app-${id}.webp`; i.alt = 'شاشة من التطبيق: ' + text; await i.decode().catch(() => {}); if (me !== token) return; i.className = 'in'; glass.append(i); await wait(calm ? 0 : 560); while (glass.children.length > 1 && glass.lastElementChild === i) glass.firstElementChild.remove(); };
   for (const c of CELLS) { const b = document.createElement('button'); b.type = 'button'; b.className = 'cell'; b.setAttribute('aria-pressed', 'false'); b.innerHTML = '<i></i><b></b><span></span>'; $('b', b).textContent = ar(c[0]); $('span', b).textContent = c[1]; b.addEventListener('click', () => open(b, c)); b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') open(b, c); }); comb.append(b); }
+  new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); for (const c of CELLS) { const i = new Image(); i.fetchPriority = 'low'; i.src = `img/app-${c[2]}.webp`; } }, { rootMargin: '300px' }).observe(comb);   // the screens are ready before the first touch
 }
 
 /* ------------------------------------------------------------------ the channel: four programmes on Tantoon's television */

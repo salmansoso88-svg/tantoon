@@ -68,5 +68,5 @@ function paint(now, dt, cx, cy) {
 export async function start() {
   measure(); perch = where(); if (perch) { const s = spot(perch); h = s.h; size(h); if (calm) { x = s.x; y = s.y; } else { x = -h * .6; y = Math.max(h + 20, s.y - H * .22); } } box.hidden = false; requestAnimationFrame(t => { last = t; frame(t); });
   if (navigator.deviceMemory && navigator.deviceMemory < 2) return;
-  try { const { createBee } = await import('./bee3d.js'), host = box.querySelector('.b3'); const b = await createBee(host); if (!b) return; m3 = b; lastPose = ''; box.classList.add('on3'); window.__bee = b; } catch (e) { console.warn('bee', e?.message); }
+  try { const { createBee } = await import('./bee3d.js'), host = box.querySelector('.b3'); let b = await createBee(host); if (!b) { await new Promise(r => setTimeout(r, 4000)); b = await createBee(host); } /* a weak connection gets a second try */ if (!b) return; m3 = b; lastPose = ''; box.classList.add('on3'); window.__bee = b; } catch (e) { console.warn('bee', e?.message); }
 }
